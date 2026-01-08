@@ -37,7 +37,8 @@ const User = sequelize.define('User', {
     isActive: {
         type: DataTypes.BOOLEAN,
         defaultValue: true
-    },
+    }
+}, {
     timestamps: true   
 });
 
