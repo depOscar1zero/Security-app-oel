@@ -1,8 +1,17 @@
 require('dotenv').config();
 const app = require('./src/app')
+const sequelize = require('./src/config/database');
+require('./src/models/userModel');
 
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-    console.log(`[Security APP]Servidor corriendo en el puerto ${PORT}`);
-})
+// SINCRONIZAR DB Y ARRANCAR SERVIDOR
+// force: evita que se borren los datos cada vez que se reinicia
+sequelize.sync({ force: false }).then(() => {
+    console.log('[DB] Sincronización exitosa');
+    app.listen(PORT, () => {
+        console.log(`[Security APP]Servidor corriendo en el puerto ${PORT}`);
+    });
+}).catch((error) => {
+    console.error('[DB] Error al sincronizar:', error);
+});
