@@ -49,6 +49,14 @@ exports.login = async (req, res) => {
     try {
         const { email, password } = req.body;
 
+        // Validar datos
+        if (!email || !password) {
+            return res.status(400).json({
+                status: 'fail',
+                message: 'Email y contraseña son obligatorios'
+            });
+        }
+
         // Buscar usuario y traer el campo password (que viene hasheado)
         const user = await User.findOne({ where: { email } });
 
