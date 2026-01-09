@@ -5,6 +5,7 @@ const xss = require('xss-clean');
 const hpp = require('hpp');
 const rateLimit = require('express-rate-limit');
 const morgan = require('morgan');
+const authRouter = require('./routes/authRoutes');
 
 const app = express();
 
@@ -26,7 +27,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(morgan('dev')); // Logging para desarrollo
 
 // Seguridad de datos (XSS y HPP)
-app.use(xss()); // Prevenir inyección de scripts
+//app.use(xss()); // Prevenir inyección de scripts
 app.use(hpp()); // Prevenir inyección de parámetros
 
 // CORS (Restrictiva)
@@ -38,6 +39,7 @@ app.use(cors({
 }));
 
 // Rutas
+app.use('/api/auth', authRouter);
 app.get('/', (req, res) => {
     res.send('Bienvenido a la API V1 de la Aplicación');
 });
