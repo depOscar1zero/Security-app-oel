@@ -8,10 +8,10 @@ const router = express.Router();
 const validateRegister = [
     body('email').isEmail().withMessage('Email no válido').normalizeEmail(),
     body('password').isLength({ min: 8 }).withMessage('Password debe tener al menos 8 caracteres'),
-    body('username').isEmpty().withMessage('Nombre Requerido'),
+    body('username').notEmpty().withMessage('Nombre Requerido'),
     (req, res, next) => {
         const errors = validationResult(req);
-        if (!errors,isEmpty()) {
+        if (!errors.isEmpty()) {
             return res.status(400).json({ errors: errors.array() });
         }
         next();
