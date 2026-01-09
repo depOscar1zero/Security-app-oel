@@ -5,6 +5,7 @@ const xss = require('xss-clean');
 const hpp = require('hpp');
 const rateLimit = require('express-rate-limit');
 const morgan = require('morgan');
+const authRouter = require('./routes/authRoutes');
 
 const app = express();
 
@@ -40,6 +41,7 @@ app.use(cors({
 // Rutas
 app.get('/', (req, res) => {
     res.send('Bienvenido a la API V1 de la Aplicación');
+app.use('/api/auth', authRouter);
 });
 
 module.exports = app;
