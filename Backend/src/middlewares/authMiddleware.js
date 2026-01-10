@@ -23,7 +23,7 @@ exports.protect = async (req, res, next) => {
         const decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET);
 
         // Verificar si el usuario todavia existe (Caso: Token valido, pero usuario borrado ayer)
-        const currentUser = await User.findById(decoded.id);
+        const currentUser = await User.findByPk(decoded.id);
         if (!currentUser) {
             return res.status(401).json({
                 status: 'fail',
@@ -37,6 +37,8 @@ exports.protect = async (req, res, next) => {
         // Continuar con la siguiente funcion
         next();
     } catch (error) {
+        console.error('🔴 ERROR DE AUTH:', error.name);
+        console.error('🔴 MENSAJE:', error.message);
         return res.status(401).json({
             status: 'fail',
             message: 'Token invalido o expirado'
