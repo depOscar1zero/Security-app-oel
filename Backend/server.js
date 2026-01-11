@@ -2,6 +2,7 @@ require('dotenv').config();
 const app = require('./src/app')
 const sequelize = require('./src/config/database');
 require('./src/models/userModel');
+require('./src/models/productModel');
 
 const PORT = process.env.PORT || 3000;
 
