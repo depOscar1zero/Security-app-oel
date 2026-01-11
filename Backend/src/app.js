@@ -50,4 +50,22 @@ app.get('/', (req, res) => {
     res.send('Bienvenido a la API V1 de la Aplicación');
 });
 
+// Manejo global de errores
+app.use((err, req, res, next) => {
+    // 1. Si el error viene de Multer (archivo incorrecto)
+    if (err.message === 'No es una imagen! Por favor sube solo imágenes.') {
+        return res.status(400).json({
+            status: 'fail',
+            message: err.message
+        });
+    }
+
+    // 2. Errores genéricos
+    console.error('🔥 ERROR:', err); // Loguear en consola para ti
+    res.status(500).json({
+        status: 'error',
+        message: 'Algo salió mal en el servidor.' // Mensaje seguro para el usuario
+    });
+});
+
 module.exports = app;
