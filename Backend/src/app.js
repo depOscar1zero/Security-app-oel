@@ -5,8 +5,10 @@ const xss = require('xss-clean');
 const hpp = require('hpp');
 const rateLimit = require('express-rate-limit');
 const morgan = require('morgan');
+const path = require('path');
 const authRouter = require('./routes/authRoutes');
 const userRouter = require('./routes/userRoutes');
+const productRouter = require('./routes/productRoutes');
 
 const app = express();
 
@@ -25,6 +27,7 @@ app.use('/api', limiter);
 // Middelewares Base 
 app.use(express.json({ limit: '10kb'})); // Límite de 10kb para las peticiones
 app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, 'public')));
 app.use(morgan('dev')); // Logging para desarrollo
 
 // Seguridad de datos (XSS y HPP)
@@ -40,6 +43,7 @@ app.use(cors({
 }));
 
 // Rutas
+app.use('/api/products', productRouter);
 app.use('/api/users', userRouter);
 app.use('/api/auth', authRouter);
 app.get('/', (req, res) => {

@@ -1,6 +1,6 @@
 const express = require('express');
 const productController = require('../controllers/productController');
-const authMiddleware = require('../middleware/authMiddleware');
+const authMiddleware = require('../middlewares/authMiddleware');
 const upload = require('../utils/uploadUtils');
 
 const router = express.Router();
