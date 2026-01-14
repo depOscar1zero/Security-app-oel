@@ -1,14 +1,39 @@
 import { useContext } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthContext } from './context/AuthContext';
+import Login from './pages/Login';
+import Dashboard from './pages/Dashboard';
+
+// Componente para proteger rutas (Solo usuarios logueados pueden entrar)
+const ProtectedRoute = ({ children }) => {
+  const { user, loading } = useContext(AuthContext);
+
+  if (loading) return <div>Cargando...</div>;
+
+  // Si no hay usuario, redirigimos al login
+  if (!user) return <Navigate to="/login" />;
+
+  return children;
+};
 
 function App() {
-  const { user } = useContext(AuthContext);
-
   return (
-    <div style={{ padding: '20px'}}>
-      <h1>Tienda en Linea</h1>
-      <p>Estado de sesión: {user ? `Conectado como ${user.role}` : 'No conectado'}</p>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        {/* Ruta publica */}
+        <Route path="/login" element={<Login />} />
+
+        {/* Ruta protegida */}
+        <Route path="/dashboard" element={
+        <ProtectedRoute>
+          <Dashboard />
+        </ProtectedRoute>
+      } />
+
+      {/* Redireccion por defecto */}
+      <Route path="*" element={<Navigate to="/login" />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
