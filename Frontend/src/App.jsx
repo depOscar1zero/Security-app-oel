@@ -6,6 +6,7 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Posts from './pages/Posts';
 import Home from './pages/Home';
+import PublicBlog from './pages/PublicBlog';
 
 // Componente para proteger rutas (Solo usuarios logueados pueden entrar)
 const ProtectedRoute = ({ children }) => {
@@ -25,6 +26,7 @@ function App() {
       <Routes>
         {/* Ruta publica */}
         <Route path="/" element={<Home />} />
+        <Route path="/blog" element={<PublicBlog />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 

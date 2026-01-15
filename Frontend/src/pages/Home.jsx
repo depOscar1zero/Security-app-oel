@@ -19,7 +19,7 @@ const Home = () => {
                     <span className="text-2xl font-bold tracking-wider">TECHSECURE</span>
                 </div>
                 <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-                    <a href="#" className="hover:text-cyan-400 transition-colors">SOLUCIONES</a>
+                    <button onClick={() => navigate('/blog')} className="hover:text-cyan-400 transition-colors uppercase">BLOG</button>
                     <a href="#" className="hover:text-cyan-400 transition-colors">NOTICIAS</a>
                     <a href="#" className="hover:text-cyan-400 transition-colors">PRECIOS</a>
                     <a href="#" className="hover:text-cyan-400 transition-colors">CONTACTO</a>
