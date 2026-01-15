@@ -9,6 +9,7 @@ const path = require('path');
 const authRouter = require('./routes/authRoutes');
 const userRouter = require('./routes/userRoutes');
 const productRouter = require('./routes/productRoutes');
+const postRouter = require('./routes/postRoutes');
 
 const app = express();
 
@@ -43,6 +44,7 @@ app.use(cors({
 }));
 
 // Rutas
+app.use('/api/posts', postRouter);
 app.use('/api/products', productRouter);
 app.use('/api/users', userRouter);
 app.use('/api/auth', authRouter);
