@@ -22,7 +22,7 @@ const Home = () => {
                     <button onClick={() => navigate('/blog')} className="hover:text-cyan-400 transition-colors uppercase">BLOG</button>
                     <button onClick={() => navigate('/news')} className="hover:text-cyan-400 transition-colors uppercase">NOTICIAS</button>
                     <button onClick={() => navigate('/products')} className="hover:text-cyan-400 transition-colors uppercase">PRODUCTOS</button>
-                    <a href="#" className="hover:text-cyan-400 transition-colors">CONTACTO</a>
+                    <button onClick={() => navigate('/contact')} className="hover:text-cyan-400 transition-colors uppercase">CONTACTO</button>
                 </div>
                 <div className="flex items-center gap-4">
                     <button
