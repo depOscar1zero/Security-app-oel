@@ -3,7 +3,7 @@ import { AuthContext } from '../context/AuthContext';
 import api from '../utils/axiosConfig';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Mail, Lock, User, ArrowRight, Smartphone, Laptop, Watch } from 'lucide-react';
+import { Mail, Lock, User, ArrowRight, Smartphone, Laptop, Watch, ArrowLeft } from 'lucide-react';
 
 const Login = () => {
     const [formData, setFormData] = useState({
@@ -39,30 +39,37 @@ const Login = () => {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-[#0f172a] relative overflow-hidden font-sans">
-            {/* Fondo Tecnológico Abstracto */}
+        <div className="min-h-screen flex items-center justify-center bg-[#020617] relative overflow-hidden font-sans">
+            {/* Fondo Tecnológico Abstracto (Coherencia con Home) */}
             <div className="absolute inset-0 z-0">
-                <div className="absolute top-0 left-0 w-full h-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
-                {/* Orbes de luz "Tech" */}
-                <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-blue-600/30 rounded-full blur-[100px]" />
-                <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-indigo-600/20 rounded-full blur-[100px]" />
+                <div className="absolute top-0 right-0 w-[50%] h-[50%] bg-cyan-500/10 blur-[120px] rounded-full" />
+                <div className="absolute bottom-0 left-0 w-[50%] h-[50%] bg-blue-600/10 blur-[120px] rounded-full" />
             </div>
 
             {/* Elementos flotantes decorativos (Iconos Tech) */}
             <motion.div
                 animate={{ y: [0, -20, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute top-20 left-20 text-blue-500/20 hidden lg:block"
+                className="absolute top-20 left-20 text-cyan-500/20 hidden lg:block"
             >
                 <Laptop size={64} />
             </motion.div>
             <motion.div
                 animate={{ y: [0, 20, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute bottom-20 right-20 text-indigo-500/20 hidden lg:block"
+                className="absolute bottom-20 right-20 text-blue-500/20 hidden lg:block"
             >
                 <Smartphone size={64} />
             </motion.div>
+
+            {/* Back to Home Button */}
+            <button
+                onClick={() => navigate('/')}
+                className="absolute top-8 left-8 flex items-center gap-2 text-slate-400 hover:text-cyan-400 transition-colors bg-slate-900/50 px-4 py-2 rounded-full border border-slate-800 hover:border-cyan-500/50 z-50 cursor-pointer"
+            >
+                <ArrowLeft size={18} />
+                <span className="text-sm font-medium">Volver al Inicio</span>
+            </button>
 
             {/* Tarjeta de Login */}
             <motion.div
@@ -73,8 +80,8 @@ const Login = () => {
             >
                 {/* Icono de Usuario Flotante (Estilo Referencia) */}
                 <div className="absolute -top-12 left-1/2 transform -translate-x-1/2 z-20">
-                    <div className="bg-[#0f172a] p-2 rounded-full border-4 border-[#1e293b]">
-                        <div className="bg-gradient-to-br from-blue-600 to-indigo-700 p-4 rounded-full shadow-lg shadow-blue-900/50">
+                    <div className="bg-[#020617] p-2 rounded-full border-4 border-[#1e293b]">
+                        <div className="bg-gradient-to-br from-cyan-500 to-blue-600 p-4 rounded-full shadow-lg shadow-cyan-500/30">
                             <User size={32} className="text-white" />
                         </div>
                     </div>
@@ -151,7 +158,7 @@ const Login = () => {
                                 whileTap={{ scale: 0.98 }}
                                 type="submit"
                                 disabled={isLoading}
-                                className="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-lg text-sm font-bold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-800 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                                className="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-lg text-sm font-bold text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 focus:ring-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
                             >
                                 {isLoading ? (
                                     <div className="h-5 w-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />

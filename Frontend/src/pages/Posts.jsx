@@ -79,11 +79,11 @@ const Posts = () => {
     };
 
     return (
-        <div className="min-h-screen bg-[#0f172a] text-slate-200 font-sans flex overflow-hidden">
+        <div className="min-h-screen bg-[#020617] text-slate-200 font-sans flex overflow-hidden">
             {/* Sidebar Desktop */}
-            <aside className="hidden md:flex flex-col w-64 bg-[#1e293b] border-r border-slate-700/50 h-screen fixed z-20">
-                <div className="p-6 border-b border-slate-700/50 flex items-center justify-center">
-                    <h1 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-indigo-500 tracking-wider">
+            <aside className="hidden md:flex flex-col w-64 bg-[#0f172a] border-r border-slate-700/30 h-screen fixed z-20">
+                <div className="p-6 border-b border-slate-700/30 flex items-center justify-center">
+                    <h1 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-blue-500 tracking-wider">
                         TECHSECURE
                     </h1>
                 </div>
@@ -94,8 +94,8 @@ const Posts = () => {
                             key={index}
                             onClick={() => navigate(item.path)}
                             className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-all ${item.active
-                                    ? 'bg-blue-600/10 text-blue-400 border border-blue-600/20 shadow-lg shadow-blue-500/5'
-                                    : 'text-slate-400 hover:bg-slate-800 hover:text-white'
+                                ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 shadow-lg shadow-cyan-500/5'
+                                : 'text-slate-400 hover:bg-slate-800 hover:text-white'
                                 }`}
                         >
                             <item.icon size={20} />
@@ -114,8 +114,11 @@ const Posts = () => {
 
             {/* Main Content */}
             <div className="flex-1 md:ml-64 flex flex-col h-screen overflow-hidden">
-                <main className="flex-1 overflow-y-auto p-6 bg-[#0f172a]">
-                    <div className="max-w-4xl mx-auto space-y-8">
+                <main className="flex-1 overflow-y-auto p-6 bg-[#020617] relative">
+                    {/* Background Glows */}
+                    <div className="absolute top-0 right-0 w-[50%] h-[50%] bg-cyan-500/5 blur-[100px] rounded-full pointer-events-none" />
+
+                    <div className="max-w-4xl mx-auto space-y-8 relative z-10">
 
                         {/* Header Section */}
                         <div className="flex items-center justify-between">
@@ -129,17 +132,17 @@ const Posts = () => {
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="bg-[#1e293b] border border-slate-700/50 rounded-xl p-6 shadow-xl"
+                            className="bg-[#0f172a] border border-slate-700/30 rounded-xl p-6 shadow-xl"
                         >
                             <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
-                                <Plus size={20} className="text-blue-500" /> Nueva Publicación
+                                <Plus size={20} className="text-cyan-400" /> Nueva Publicación
                             </h3>
                             <form onSubmit={handleSubmit} className="space-y-4">
                                 <div>
                                     <input
                                         type="text"
                                         placeholder="Título del artículo..."
-                                        className="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all font-medium"
+                                        className="w-full bg-slate-900/50 border border-slate-700/50 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all font-medium"
                                         value={newPost.title}
                                         onChange={(e) => setNewPost({ ...newPost, title: e.target.value })}
                                         required
@@ -149,7 +152,7 @@ const Posts = () => {
                                     <textarea
                                         rows="4"
                                         placeholder="¿Qué novedades de seguridad hay hoy? (Soporta HTML básico sanitizado)"
-                                        className="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 text-slate-300 placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all resize-none"
+                                        className="w-full bg-slate-900/50 border border-slate-700/50 rounded-lg px-4 py-3 text-slate-300 placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all resize-none"
                                         value={newPost.content}
                                         onChange={(e) => setNewPost({ ...newPost, content: e.target.value })}
                                         required
@@ -159,7 +162,7 @@ const Posts = () => {
                                     <button
                                         type="submit"
                                         disabled={isSubmitting}
-                                        className="flex items-center gap-2 px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg font-medium transition-all shadow-lg shadow-blue-600/20 disabled:opacity-50"
+                                        className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white rounded-lg font-medium transition-all shadow-lg shadow-cyan-600/20 disabled:opacity-50"
                                     >
                                         {isSubmitting ? 'Publicando...' : <><Send size={18} /> Publicar</>}
                                     </button>
@@ -183,17 +186,17 @@ const Posts = () => {
                                             initial={{ opacity: 0, y: 20 }}
                                             animate={{ opacity: 1, y: 0 }}
                                             exit={{ opacity: 0, scale: 0.95 }}
-                                            className="bg-[#1e293b]/50 border border-slate-700/30 rounded-xl p-6 hover:border-slate-600 transition-colors"
+                                            className="bg-[#0f172a] border border-slate-700/30 rounded-xl p-6 hover:border-cyan-500/30 transition-colors"
                                         >
                                             <div className="flex justify-between items-start mb-4">
                                                 <div>
                                                     <h4 className="text-xl font-bold text-white mb-1">{post.title}</h4>
                                                     <div className="flex items-center gap-4 text-xs text-slate-400">
-                                                        <span className="flex items-center gap-1 bg-slate-800 px-2 py-1 rounded-full border border-slate-700">
-                                                            <User size={12} /> {post.User?.username || 'Anónimo'}
+                                                        <span className="flex items-center gap-1 bg-slate-900 px-2 py-1 rounded-full border border-slate-700">
+                                                            <User size={12} className="text-cyan-400" /> {post.User?.username || 'Anónimo'}
                                                         </span>
                                                         <span className="flex items-center gap-1">
-                                                            <Calendar size={12} /> {new Date(post.createdAt).toLocaleDateString()}
+                                                            <Calendar size={12} className="text-cyan-400" /> {new Date(post.createdAt).toLocaleDateString()}
                                                         </span>
                                                     </div>
                                                 </div>
