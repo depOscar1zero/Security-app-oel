@@ -3,8 +3,8 @@ const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 
 // Helper para firmar tokens JWT
-const signToken = (id) => {
-    return jwt.sign({ id }, process.env.JWT_SECRET, {
+const signToken = (id, username, role) => {
+    return jwt.sign({ id, username, role }, process.env.JWT_SECRET, {
         expiresIn: process.env.JWT_EXPIRES_IN
     });
 };
@@ -27,7 +27,7 @@ exports.register = async (req, res) => {
         });
 
         // Generar token
-        const token = signToken(newUser.id);
+        const token = signToken(newUser.id, newUser.username, newUser.role);
 
         // Enviar respuesta
         res.status(201).json({
@@ -70,7 +70,7 @@ exports.login = async (req, res) => {
         }
 
         // Si todo bien, enviar token
-        const token = signToken(user.id);
+        const token = signToken(user.id, user.username, user.role);
 
         res.status(200).json({
             status: 'success',

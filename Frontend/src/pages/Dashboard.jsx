@@ -1,5 +1,6 @@
 import { useContext, useState } from 'react';
 import { AuthContext } from '../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
     LogOut,
@@ -17,13 +18,14 @@ import {
 const Dashboard = () => {
     const { user, logout } = useContext(AuthContext);
     const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+    const navigate = useNavigate();
 
     const menuItems = [
-        { icon: LayoutDashboard, label: 'Dashboard', active: true },
-        { icon: ShoppingBag, label: 'Productos', active: false },
-        { icon: MessageSquare, label: 'Posts', active: false },
-        { icon: Users, label: 'Usuarios', active: false },
-        { icon: Settings, label: 'Configuración', active: false },
+        { icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard', active: true },
+        { icon: ShoppingBag, label: 'Productos', path: '/products', active: false },
+        { icon: MessageSquare, label: 'Posts', path: '/posts', active: false },
+        { icon: Users, label: 'Usuarios', path: '/users', active: false },
+        { icon: Settings, label: 'Configuración', path: '/settings', active: false },
     ];
 
     return (
@@ -45,9 +47,10 @@ const Dashboard = () => {
                     {menuItems.map((item, index) => (
                         <button
                             key={index}
+                            onClick={() => navigate(item.path)}
                             className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-all ${item.active
-                                    ? 'bg-blue-600/10 text-blue-400 border border-blue-600/20 shadow-lg shadow-blue-500/5'
-                                    : 'text-slate-400 hover:bg-slate-800 hover:text-white'
+                                ? 'bg-blue-600/10 text-blue-400 border border-blue-600/20 shadow-lg shadow-blue-500/5'
+                                : 'text-slate-400 hover:bg-slate-800 hover:text-white'
                                 }`}
                         >
                             <item.icon size={20} />

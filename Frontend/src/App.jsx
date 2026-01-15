@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthContext } from './context/AuthContext';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
+import Posts from './pages/Posts';
 
 // Componente para proteger rutas (Solo usuarios logueados pueden entrar)
 const ProtectedRoute = ({ children }) => {
@@ -25,13 +26,19 @@ function App() {
 
         {/* Ruta protegida */}
         <Route path="/dashboard" element={
-        <ProtectedRoute>
-          <Dashboard />
-        </ProtectedRoute>
-      } />
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        } />
 
-      {/* Redireccion por defecto */}
-      <Route path="*" element={<Navigate to="/login" />} />
+        <Route path="/posts" element={
+          <ProtectedRoute>
+            <Posts />
+          </ProtectedRoute>
+        } />
+
+        {/* Redireccion por defecto */}
+        <Route path="*" element={<Navigate to="/login" />} />
       </Routes>
     </BrowserRouter>
   );
