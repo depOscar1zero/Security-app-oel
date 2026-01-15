@@ -4,6 +4,7 @@ import { AuthContext } from './context/AuthContext';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Posts from './pages/Posts';
+import Home from './pages/Home';
 
 // Componente para proteger rutas (Solo usuarios logueados pueden entrar)
 const ProtectedRoute = ({ children }) => {
@@ -22,6 +23,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         {/* Ruta publica */}
+        <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
 
         {/* Ruta protegida */}
@@ -38,7 +40,7 @@ function App() {
         } />
 
         {/* Redireccion por defecto */}
-        <Route path="*" element={<Navigate to="/login" />} />
+        <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </BrowserRouter>
   );
