@@ -5,9 +5,11 @@ const upload = require('../utils/uploadUtils');
 
 const router = express.Router();
 
-router.use(authMiddleware.protect);
-
+// Public routes
 router.get('/', productController.getAllProducts);
+
+// Protected routes
+router.use(authMiddleware.protect);
 
 router.post('/',
     authMiddleware.restrictTo('admin', 'comercial'), // Solo admins y comerciales pueden crear productos
