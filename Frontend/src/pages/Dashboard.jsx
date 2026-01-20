@@ -49,8 +49,8 @@ const Dashboard = () => {
                             key={index}
                             onClick={() => navigate(item.path)}
                             className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-all ${item.active
-                                    ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 shadow-lg shadow-cyan-500/5'
-                                    : 'text-slate-400 hover:bg-slate-800 hover:text-white'
+                                ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 shadow-lg shadow-cyan-500/5'
+                                : 'text-slate-400 hover:bg-slate-800 hover:text-white'
                                 }`}
                         >
                             <item.icon size={20} />
@@ -61,7 +61,10 @@ const Dashboard = () => {
 
                 <div className="p-4 border-t border-slate-700/50">
                     <button
-                        onClick={logout}
+                        onClick={() => {
+                            logout();
+                            navigate('/login');
+                        }}
                         className="w-full flex items-center justify-center space-x-2 px-4 py-2 bg-red-500/10 text-red-400 border border-red-500/20 rounded-lg hover:bg-red-500/20 transition-colors"
                     >
                         <LogOut size={18} />
@@ -176,7 +179,10 @@ const Dashboard = () => {
                                 <h3 className="text-white font-medium mb-1">Cerrar Sesión</h3>
                                 <p className="text-slate-500 text-sm mb-4">Finalizar tu sesión actual de forma segura.</p>
                                 <button
-                                    onClick={logout}
+                                    onClick={() => {
+                                        logout();
+                                        navigate('/login');
+                                    }}
                                     className="px-6 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition-colors text-sm font-medium"
                                 >
                                     Desconectar
