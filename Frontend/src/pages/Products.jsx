@@ -278,10 +278,10 @@ const Products = () => {
                                 viewport={{ once: true }}
                                 className="bg-[#1e293b]/40 backdrop-blur-sm border border-slate-700/50 rounded-2xl overflow-hidden hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-500/10 transition-all group flex flex-col"
                             >
-                                <div className="relative h-48 bg-slate-900 overflow-hidden group-hover:opacity-100">
+                                <div className="relative h-48 bg-slate-900 overflow-hidden">
                                     {product.image ? (
                                         <img
-                                            src={`http://localhost:9112/img/products/${product.image}`}
+                                            src={`http://localhost:5000/img/products/${product.image}`}
                                             alt={product.name}
                                             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                                         />
