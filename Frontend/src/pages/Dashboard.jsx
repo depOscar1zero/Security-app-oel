@@ -1,5 +1,6 @@
-import { useContext, useState } from 'react';
+import { useContext, useState, useEffect } from 'react';
 import { AuthContext } from '../context/AuthContext';
+import api from '../utils/axiosConfig';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -10,14 +11,15 @@ import {
     Settings,
     Bell,
     Menu,
-    X,
     Search,
-    MessageSquare
+    MessageSquare,
+    Eye
 } from 'lucide-react';
 
 const Dashboard = () => {
     const { user, logout } = useContext(AuthContext);
     const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+    const [stats, setStats] = useState({ users: 0, products: 0, posts: 0, views: 0 });
     const navigate = useNavigate();
 
     const menuItems = [
@@ -27,6 +29,20 @@ const Dashboard = () => {
         { icon: Users, label: 'Usuarios', path: '/users', active: false },
         { icon: Settings, label: 'Configuración', path: '/settings', active: false },
     ];
+
+    useEffect(() => {
+        const fetchStats = async () => {
+            try {
+                const response = await api.get('/stats');
+                if (response.data.data) {
+                    setStats(response.data.data);
+                }
+            } catch (error) {
+                console.error("Error fetching stats:", error);
+            }
+        };
+        fetchStats();
+    }, []);
 
     return (
         <div className="min-h-screen bg-[#020617] text-slate-200 font-sans flex overflow-hidden">
@@ -49,8 +65,8 @@ const Dashboard = () => {
                             key={index}
                             onClick={() => navigate(item.path)}
                             className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-all ${item.active
-                                    ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 shadow-lg shadow-cyan-500/5'
-                                    : 'text-slate-400 hover:bg-slate-800 hover:text-white'
+                                ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 shadow-lg shadow-cyan-500/5'
+                                : 'text-slate-400 hover:bg-slate-800 hover:text-white'
                                 }`}
                         >
                             <item.icon size={20} />
@@ -61,7 +77,10 @@ const Dashboard = () => {
 
                 <div className="p-4 border-t border-slate-700/50">
                     <button
-                        onClick={logout}
+                        onClick={() => {
+                            logout();
+                            navigate('/login');
+                        }}
                         className="w-full flex items-center justify-center space-x-2 px-4 py-2 bg-red-500/10 text-red-400 border border-red-500/20 rounded-lg hover:bg-red-500/20 transition-colors"
                     >
                         <LogOut size={18} />
@@ -128,11 +147,12 @@ const Dashboard = () => {
                         </motion.div>
 
                         {/* Stats Grid */}
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                             {[
-                                { title: 'Usuarios Totales', value: '1,234', color: 'blue', icon: Users },
-                                { title: 'Productos Activos', value: '456', color: 'indigo', icon: ShoppingBag },
-                                { title: 'Alertas de Seguridad', value: '0', color: 'green', icon: Bell }
+                                { title: 'Usuarios Totales', value: stats.users || '0', color: 'blue', icon: Users },
+                                { title: 'Productos Activos', value: stats.products || '0', color: 'indigo', icon: ShoppingBag },
+                                { title: 'Posts en Feed', value: stats.posts || '0', color: 'purple', icon: MessageSquare },
+                                { title: 'Vistas Totales', value: stats.views || '0', color: 'green', icon: Eye }
                             ].map((stat, i) => (
                                 <motion.div
                                     key={i}
@@ -176,7 +196,10 @@ const Dashboard = () => {
                                 <h3 className="text-white font-medium mb-1">Cerrar Sesión</h3>
                                 <p className="text-slate-500 text-sm mb-4">Finalizar tu sesión actual de forma segura.</p>
                                 <button
-                                    onClick={logout}
+                                    onClick={() => {
+                                        logout();
+                                        navigate('/login');
+                                    }}
                                     className="px-6 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition-colors text-sm font-medium"
                                 >
                                     Desconectar
