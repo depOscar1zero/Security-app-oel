@@ -13,6 +13,13 @@ exports.getAllPosts = async (req, res) => {
             include: [{ model: User, attributes: ['username'] }], // Join para traer el nombre del autor
             order: [['createdAt', 'DESC']] // Ordenar por fecha de creacion
         });
+
+        // Simulación de "Views": Incrementamos la vista cada vez que se cargan en el feed
+        // Ojo: Esto es intensivo en producción, pero cumple con el requisito de "views reales" simples
+        for (const post of posts) {
+            post.increment('views');
+        }
+
         res.status(200).json({ status: 'success', data: { posts } });
     } catch (error) {
         res.status(500).json({ status: 'error', message: error.message });

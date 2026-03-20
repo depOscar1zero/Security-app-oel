@@ -23,6 +23,10 @@ const Post = sequelize.define('Post', {
     authorId: {
         type: DataTypes.UUID,
         allowNull: false
+    },
+    views: {
+        type: DataTypes.INTEGER,
+        defaultValue: 0
     }
 }, {
     timestamps:true

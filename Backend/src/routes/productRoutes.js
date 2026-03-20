@@ -12,9 +12,20 @@ router.get('/', productController.getAllProducts);
 router.use(authMiddleware.protect);
 
 router.post('/',
-    authMiddleware.restrictTo('admin', 'comercial'), // Solo admins y comerciales pueden crear productos
-    upload.single('image'), // Solo una imagen
+    authMiddleware.restrictTo('admin', 'user'), // Admin y User pueden crear
+    upload.single('image'),
     productController.createProduct
+);
+
+router.patch('/:id',
+    authMiddleware.restrictTo('admin'), // Solo admin puede editar
+    upload.single('image'),
+    productController.updateProduct
+);
+
+router.delete('/:id',
+    authMiddleware.restrictTo('admin'), // Solo admin puede eliminar
+    productController.deleteProduct
 );
 
 module.exports = router;

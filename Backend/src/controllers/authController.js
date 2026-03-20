@@ -17,7 +17,7 @@ exports.register = async (req, res) => {
         // Hashing (Cifrado) de la contraseña
         const salt = await bcrypt.genSalt(12);
         const hashedPassword = await bcrypt.hash(password, salt);
-    
+
         // Crear Usuario
         const newUser = await User.create({
             username,

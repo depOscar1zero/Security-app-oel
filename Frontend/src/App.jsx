@@ -11,6 +11,9 @@ import News from './pages/News';
 import Products from './pages/Products';
 import Contact from './pages/Contact';
 
+import Users from './pages/Users';
+import Settings from './pages/Settings';
+
 // Componente para proteger rutas (Solo usuarios logueados pueden entrar)
 const ProtectedRoute = ({ children }) => {
   const { user, loading } = useContext(AuthContext);
@@ -46,6 +49,18 @@ function App() {
         <Route path="/posts" element={
           <ProtectedRoute>
             <Posts />
+          </ProtectedRoute>
+        } />
+
+        <Route path="/users" element={
+          <ProtectedRoute>
+            <Users />
+          </ProtectedRoute>
+        } />
+
+        <Route path="/settings" element={
+          <ProtectedRoute>
+            <Settings />
           </ProtectedRoute>
         } />
 
