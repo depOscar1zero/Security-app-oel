@@ -28,7 +28,7 @@ app.use('/api', limiter);
 // Middelewares Base 
 app.use(express.json({ limit: '10kb'})); // Límite de 10kb para las peticiones
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, '../public')));
 app.use(morgan('dev')); // Logging para desarrollo
 
 // Seguridad de datos (XSS y HPP)
