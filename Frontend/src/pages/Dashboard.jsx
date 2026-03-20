@@ -1,5 +1,6 @@
-import { useContext, useState } from 'react';
+import { useContext, useState, useEffect } from 'react';
 import { AuthContext } from '../context/AuthContext';
+import api from '../utils/axiosConfig';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -10,14 +11,15 @@ import {
     Settings,
     Bell,
     Menu,
-    X,
     Search,
-    MessageSquare
+    MessageSquare,
+    Eye
 } from 'lucide-react';
 
 const Dashboard = () => {
     const { user, logout } = useContext(AuthContext);
     const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+    const [stats, setStats] = useState({ users: 0, products: 0, posts: 0, views: 0 });
     const navigate = useNavigate();
 
     const menuItems = [
@@ -27,6 +29,20 @@ const Dashboard = () => {
         { icon: Users, label: 'Usuarios', path: '/users', active: false },
         { icon: Settings, label: 'Configuración', path: '/settings', active: false },
     ];
+
+    useEffect(() => {
+        const fetchStats = async () => {
+            try {
+                const response = await api.get('/stats');
+                if (response.data.data) {
+                    setStats(response.data.data);
+                }
+            } catch (error) {
+                console.error("Error fetching stats:", error);
+            }
+        };
+        fetchStats();
+    }, []);
 
     return (
         <div className="min-h-screen bg-[#020617] text-slate-200 font-sans flex overflow-hidden">
@@ -131,11 +147,12 @@ const Dashboard = () => {
                         </motion.div>
 
                         {/* Stats Grid */}
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                             {[
-                                { title: 'Usuarios Totales', value: '1,234', color: 'blue', icon: Users },
-                                { title: 'Productos Activos', value: '456', color: 'indigo', icon: ShoppingBag },
-                                { title: 'Alertas de Seguridad', value: '0', color: 'green', icon: Bell }
+                                { title: 'Usuarios Totales', value: stats.users || '0', color: 'blue', icon: Users },
+                                { title: 'Productos Activos', value: stats.products || '0', color: 'indigo', icon: ShoppingBag },
+                                { title: 'Posts en Feed', value: stats.posts || '0', color: 'purple', icon: MessageSquare },
+                                { title: 'Vistas Totales', value: stats.views || '0', color: 'green', icon: Eye }
                             ].map((stat, i) => (
                                 <motion.div
                                     key={i}

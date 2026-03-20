@@ -1,8 +1,11 @@
+import { useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { AuthContext } from '../context/AuthContext';
 import { motion } from 'framer-motion';
 import { Shield, Lock, Cpu, ArrowRight, Hexagon } from 'lucide-react';
 
 const Home = () => {
+    const { user } = useContext(AuthContext);
     const navigate = useNavigate();
 
     return (
@@ -25,18 +28,29 @@ const Home = () => {
                     <button onClick={() => navigate('/contact')} className="hover:text-cyan-400 transition-colors uppercase">CONTACTO</button>
                 </div>
                 <div className="flex items-center gap-4">
-                    <button
-                        onClick={() => navigate('/register')}
-                        className="px-6 py-2 border border-slate-700 text-slate-300 rounded-full hover:bg-slate-800 transition-all font-semibold tracking-wide"
-                    >
-                        REGISTRO
-                    </button>
-                    <button
-                        onClick={() => navigate('/login')}
-                        className="px-6 py-2 border border-cyan-500/30 text-cyan-400 rounded-full hover:bg-cyan-500/10 transition-all font-semibold tracking-wide"
-                    >
-                        LOGIN
-                    </button>
+                    {user ? (
+                        <button
+                            onClick={() => navigate('/dashboard')}
+                            className="px-6 py-2 border border-cyan-500/30 text-cyan-400 rounded-full hover:bg-cyan-500/10 transition-all font-semibold tracking-wide"
+                        >
+                            IR AL PANEL
+                        </button>
+                    ) : (
+                        <>
+                            <button
+                                onClick={() => navigate('/register')}
+                                className="px-6 py-2 border border-slate-700 text-slate-300 rounded-full hover:bg-slate-800 transition-all font-semibold tracking-wide"
+                            >
+                                REGISTRO
+                            </button>
+                            <button
+                                onClick={() => navigate('/login')}
+                                className="px-6 py-2 border border-cyan-500/30 text-cyan-400 rounded-full hover:bg-cyan-500/10 transition-all font-semibold tracking-wide"
+                            >
+                                LOGIN
+                            </button>
+                        </>
+                    )}
                 </div>
             </nav>
 

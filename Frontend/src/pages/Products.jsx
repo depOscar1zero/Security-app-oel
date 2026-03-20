@@ -3,7 +3,7 @@ import { AuthContext } from '../context/AuthContext';
 import api from '../utils/axiosConfig';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ShoppingBag, Plus, ArrowLeft, Package, DollarSign, Image as ImageIcon, AlertCircle } from 'lucide-react';
+import { ShoppingBag, Plus, ArrowLeft, Package, DollarSign, Image as ImageIcon, AlertCircle, Pencil, Trash2, X } from 'lucide-react';
 
 const Products = () => {
     const { user } = useContext(AuthContext);
@@ -12,8 +12,8 @@ const Products = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
-    // Form state for new product
-    const [newProduct, setNewProduct] = useState({
+    // Form state for new/edit product
+    const [formData, setFormData] = useState({
         name: '',
         description: '',
         price: '',
@@ -22,6 +22,7 @@ const Products = () => {
     });
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [showForm, setShowForm] = useState(false);
+    const [editingId, setEditingId] = useState(null); // ID of product being edited
 
     useEffect(() => {
         fetchProducts();
@@ -40,30 +41,75 @@ const Products = () => {
     };
 
     const handleImageChange = (e) => {
-        setNewProduct({ ...newProduct, image: e.target.files[0] });
+        setFormData({ ...formData, image: e.target.files[0] });
+    };
+
+    const resetForm = () => {
+        setFormData({ name: '', description: '', price: '', stock: '', image: null });
+        setEditingId(null);
+        setShowForm(false);
+    };
+
+    const handleEditClick = (product) => {
+        setFormData({
+            name: product.name,
+            description: product.description,
+            price: product.price,
+            stock: product.stock,
+            image: null // Start with null, only send if changed
+        });
+        setEditingId(product.id);
+        setShowForm(true);
+        // Scroll to form top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const handleDeleteClick = async (id) => {
+        if (!window.confirm('¿Estás seguro de que quieres eliminar este producto? Esta acción no se puede deshacer.')) {
+            return;
+        }
+
+        try {
+            await api.delete(`/products/${id}`);
+            setProducts(products.filter(p => p.id !== id));
+        } catch (err) {
+            console.error(err);
+            alert('Error al eliminar producto: ' + (err.response?.data?.message || err.message));
+        }
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         setIsSubmitting(true);
-        const formData = new FormData();
-        formData.append('name', newProduct.name);
-        formData.append('description', newProduct.description);
-        formData.append('price', newProduct.price);
-        formData.append('stock', newProduct.stock);
-        if (newProduct.image) {
-            formData.append('image', newProduct.image);
+        const data = new FormData();
+        data.append('name', formData.name);
+        data.append('description', formData.description);
+        data.append('price', formData.price);
+        data.append('stock', formData.stock);
+        if (formData.image) {
+            data.append('image', formData.image);
         }
 
         try {
-            const response = await api.post('/products', formData, {
-                headers: { 'Content-Type': 'multipart/form-data' }
-            });
-            setProducts([response.data.data.product, ...products]);
-            setNewProduct({ name: '', description: '', price: '', stock: '', image: null });
-            setShowForm(false);
+            if (editingId) {
+                // Update existing product
+                const response = await api.patch(`/products/${editingId}`, data, {
+                    headers: { 'Content-Type': 'multipart/form-data' }
+                });
+                setProducts(products.map(p => p.id === editingId ? response.data.data.product : p));
+                alert('Producto actualizado con éxito');
+            } else {
+                // Create new product
+                const response = await api.post('/products', data, {
+                    headers: { 'Content-Type': 'multipart/form-data' }
+                });
+                setProducts([response.data.data.product, ...products]);
+                alert('Producto creado con éxito');
+            }
+            resetForm();
         } catch (err) {
-            alert(err.response?.data?.message || 'Error al crear producto');
+            console.error(err);
+            alert('Error al guardar producto: ' + (err.response?.data?.message || err.message));
         } finally {
             setIsSubmitting(false);
         }
@@ -79,11 +125,11 @@ const Products = () => {
             {/* Header */}
             <header className="relative z-10 py-6 px-8 flex justify-between items-center max-w-7xl mx-auto">
                 <button
-                    onClick={() => navigate('/')}
+                    onClick={() => user ? navigate('/dashboard') : navigate('/')}
                     className="flex items-center gap-2 text-slate-400 hover:text-cyan-400 transition-colors bg-slate-900/50 px-4 py-2 rounded-full border border-slate-800 hover:border-cyan-500/50"
                 >
                     <ArrowLeft size={18} />
-                    <span className="text-sm font-medium">Volver</span>
+                    <span className="text-sm font-medium">Volver al {user ? 'Dashboard' : 'Inicio'}</span>
                 </button>
                 <div className="flex items-center gap-2">
                     <ShoppingBag className="text-cyan-400" size={24} />
@@ -97,15 +143,21 @@ const Products = () => {
                 {user && (
                     <div className="mb-10 flex justify-end">
                         <button
-                            onClick={() => setShowForm(!showForm)}
-                            className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold rounded-lg shadow-lg shadow-cyan-600/20 transition-all"
+                            onClick={() => {
+                                if (showForm) resetForm();
+                                else setShowForm(true);
+                            }}
+                            className={`flex items-center gap-2 px-6 py-3 font-bold rounded-lg shadow-lg transition-all ${showForm
+                                ? 'bg-slate-700 hover:bg-slate-600 text-slate-200'
+                                : 'bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white shadow-cyan-600/20'
+                                }`}
                         >
-                            {showForm ? 'Cancelar' : <><Plus size={20} /> Nuevo Producto</>}
+                            {showForm ? <><X size={20} /> Cancelar</> : <><Plus size={20} /> Nuevo Producto</>}
                         </button>
                     </div>
                 )}
 
-                {/* Create Product Form */}
+                {/* Create/Edit Product Form */}
                 {showForm && user && (
                     <motion.div
                         initial={{ opacity: 0, height: 0 }}
@@ -113,7 +165,8 @@ const Products = () => {
                         className="mb-12 bg-[#0f172a] border border-slate-700/50 rounded-2xl p-8 max-w-2xl mx-auto shadow-2xl overflow-hidden"
                     >
                         <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
-                            <Package className="text-cyan-400" /> Añadir Nuevo Producto
+                            {editingId ? <Pencil className="text-cyan-400" /> : <Package className="text-cyan-400" />}
+                            {editingId ? 'Editar Producto' : 'Añadir Nuevo Producto'}
                         </h3>
                         <form onSubmit={handleSubmit} className="space-y-6">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -122,8 +175,8 @@ const Products = () => {
                                     <input
                                         type="text"
                                         required
-                                        value={newProduct.name}
-                                        onChange={(e) => setNewProduct({ ...newProduct, name: e.target.value })}
+                                        value={formData.name}
+                                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                                         className="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 focus:outline-none focus:border-cyan-500 transition-colors"
                                         placeholder="Ej: Flipper Zero"
                                     />
@@ -133,8 +186,8 @@ const Products = () => {
                                     <input
                                         type="number"
                                         required
-                                        value={newProduct.price}
-                                        onChange={(e) => setNewProduct({ ...newProduct, price: e.target.value })}
+                                        value={formData.price}
+                                        onChange={(e) => setFormData({ ...formData, price: e.target.value })}
                                         className="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 focus:outline-none focus:border-cyan-500 transition-colors"
                                         placeholder="0.00"
                                     />
@@ -146,8 +199,8 @@ const Products = () => {
                                 <textarea
                                     required
                                     rows="3"
-                                    value={newProduct.description}
-                                    onChange={(e) => setNewProduct({ ...newProduct, description: e.target.value })}
+                                    value={formData.description}
+                                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                                     className="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 focus:outline-none focus:border-cyan-500 transition-colors resize-none"
                                     placeholder="Detalles técnicos del dispositivo..."
                                 />
@@ -159,14 +212,16 @@ const Products = () => {
                                     <input
                                         type="number"
                                         required
-                                        value={newProduct.stock}
-                                        onChange={(e) => setNewProduct({ ...newProduct, stock: e.target.value })}
+                                        value={formData.stock}
+                                        onChange={(e) => setFormData({ ...formData, stock: e.target.value })}
                                         className="w-full bg-slate-900/50 border border-slate-700 rounded-lg px-4 py-3 focus:outline-none focus:border-cyan-500 transition-colors"
                                         placeholder="10"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-slate-400 mb-2">Imagen del Producto</label>
+                                    <label className="block text-sm font-medium text-slate-400 mb-2">
+                                        {editingId ? 'Actualizar Imagen (Opcional)' : 'Imagen del Producto'}
+                                    </label>
                                     <div className="relative">
                                         <input
                                             type="file"
@@ -180,20 +235,29 @@ const Products = () => {
                                             className="w-full flex items-center justify-center gap-2 bg-slate-900/50 border border-dashed border-slate-600 rounded-lg px-4 py-3 cursor-pointer hover:border-cyan-500 hover:text-cyan-400 transition-all text-slate-400"
                                         >
                                             <ImageIcon size={18} />
-                                            {newProduct.image ? newProduct.image.name : 'Subir Imagen'}
+                                            {formData.image ? formData.image.name : 'Seleccionar archivo...'}
                                         </label>
                                     </div>
                                 </div>
                             </div>
 
-                            <div className="pt-4">
+                            <div className="pt-4 flex gap-4">
                                 <button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="w-full py-3 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-lg shadow-lg shadow-cyan-600/20 transition-all disabled:opacity-50"
+                                    className="flex-1 py-3 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-lg shadow-lg shadow-cyan-600/20 transition-all disabled:opacity-50"
                                 >
-                                    {isSubmitting ? 'Guardando...' : 'Publicar Producto'}
+                                    {isSubmitting ? 'Guardando...' : (editingId ? 'Actualizar Producto' : 'Publicar Producto')}
                                 </button>
+                                {editingId && (
+                                    <button
+                                        type="button"
+                                        onClick={resetForm}
+                                        className="px-6 py-3 bg-slate-700 hover:bg-slate-600 text-white font-bold rounded-lg transition-all"
+                                    >
+                                        Cancelar Edición
+                                    </button>
+                                )}
                             </div>
                         </form>
                     </motion.div>
@@ -229,6 +293,26 @@ const Products = () => {
                                     <div className="absolute top-3 right-3 bg-slate-900/80 backdrop-blur-md px-3 py-1 rounded-full border border-slate-700 text-xs font-bold text-cyan-400">
                                         Stock: {product.stock}
                                     </div>
+
+                                    {/* Admin Overlay Actions - Only for Admins */}
+                                    {user && user.role === 'admin' && (
+                                        <div className="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4 backdrop-blur-sm">
+                                            <button
+                                                onClick={() => handleEditClick(product)}
+                                                className="p-3 bg-blue-600 hover:bg-blue-500 text-white rounded-full shadow-lg transform hover:scale-110 transition-all"
+                                                title="Editar"
+                                            >
+                                                <Pencil size={20} />
+                                            </button>
+                                            <button
+                                                onClick={() => handleDeleteClick(product.id)}
+                                                className="p-3 bg-red-600 hover:bg-red-500 text-white rounded-full shadow-lg transform hover:scale-110 transition-all"
+                                                title="Eliminar"
+                                            >
+                                                <Trash2 size={20} />
+                                            </button>
+                                        </div>
+                                    )}
                                 </div>
 
                                 <div className="p-6 flex-1 flex flex-col">

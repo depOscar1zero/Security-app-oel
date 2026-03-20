@@ -141,15 +141,7 @@ const Login = () => {
                             </div>
                         </div>
 
-                        <div className="flex items-center justify-between mt-2">
-                            <div className="flex items-center">
-                                <input id="remember-me" name="remember-me" type="checkbox" className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-slate-600 rounded bg-slate-800" />
-                                <label htmlFor="remember-me" className="ml-2 block text-xs text-slate-400">Recordarme</label>
-                            </div>
-                            <div className="text-xs">
-                                <a href="#" className="font-medium text-blue-500 hover:text-blue-400 transition-colors">¿Olvidaste tu clave?</a>
-                            </div>
-                        </div>
+                        {/* Links removed as requested */}
 
                         {/* Botón "Colgante" estilo referencia (Visualmente separado) */}
                         <div className="pt-4">
@@ -168,6 +160,16 @@ const Login = () => {
                                     </>
                                 )}
                             </motion.button>
+                        </div>
+
+                        <div className="text-center mt-4">
+                            <button
+                                type="button"
+                                onClick={() => navigate('/register')}
+                                className="text-slate-400 text-xs hover:text-cyan-400 transition-colors"
+                            >
+                                ¿No tienes una cuenta? <span className="font-bold text-cyan-500">Regístrate aquí</span>
+                            </button>
                         </div>
                     </form>
                 </div>
